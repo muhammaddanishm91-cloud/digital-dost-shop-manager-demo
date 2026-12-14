@@ -1,18 +1,20 @@
-DIGITAL DOST SHOP MANAGER PRO - DEMO
+DIGITAL DOST - SHOP MANAGER PRO (FIREBASE LOGIN + CLOUD SYNC BUILD)
 
-1. Extract this ZIP on your Android phone.
-2. Open the folder and tap index.html.
-3. Choose Chrome to open the demo.
+DEPLOYMENT:
+1. Upload the contents of this folder to the root of your GitHub Pages repository.
+2. Firebase Authentication must have Email/Password enabled.
+3. Create each user's email/password in Firebase Authentication.
+4. Firestore Rules must allow each signed-in user to read/write only:
+   users/{theirUid}/shopData/main
+5. Open the deployed site and sign in with the account created in Firebase.
 
-Features in this portfolio demo:
-- Dashboard and sales overview
-- Inventory with category, SKU, cost, selling price and stock
-- POS billing with quantity, discount, customer selection and printable sample receipt
-- Customer directory
-- Sales and estimated gross profit reports
-- Shop settings and JSON export
+CLOUD DATA:
+Products, sales, customers and shop settings are stored in Firestore under the signed-in user's own UID.
+The app loads that account's cloud record after login and syncs changes.
 
-IMPORTANT:
-This is a browser-only portfolio demo. Data is stored locally in the browser on this device.
-It is not connected to Firebase, does not sync between devices, and is not ready for real business transactions.
-Firebase authentication, secure database rules, cloud sync, backups, barcode support and production printing need to be implemented and tested before commercial use.
+IMPORTANT LIMITATIONS:
+- This build is a first integration for testing, not a finished commercial SaaS.
+- Create customer accounts manually in Firebase Authentication for now.
+- No subscription billing, admin/staff roles, multi-branch support or account self-registration.
+- Test with sample data before using real business records.
+- Never share passwords. Use strong passwords and log out on shared devices.
